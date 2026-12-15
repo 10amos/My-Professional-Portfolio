@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 
 export default function Home() {
   const hasResume = existsSync(path.join(process.cwd(), "public", "resume.pdf"));
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000";
   const person = { "@context": "https://schema.org", "@type": "Person", name: "Amos Sunday", url: siteUrl, jobTitle: "Software Engineer and Technology Consultant" };
   return <div id="top">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
