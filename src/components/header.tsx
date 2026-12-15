@@ -1,56 +1,64 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
 
 const links = [
-  ["About", "/#about"],
-  ["Projects", "/#projects"],
-  ["Expertise", "/#expertise"],
-  ["Experience", "/#experience"],
-  ["Contact", "/#contact"],
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Work", "/work"],
+  ["Projects", "/projects"],
+  ["Experience", "/experience"],
+  ["Capabilities", "/capabilities"],
 ];
 
 export function Header() {
-  const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
-
+  const [light, setLight] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  useEffect(() => { setLight(document.documentElement.classList.contains("light")); }, []);
   useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  function toggleTheme() {
-    const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
-    setDark(next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {
-      // The toggle still works for this page when storage is unavailable.
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     }
+    function onPointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setOpen(false);
+    }
+    const desktop = window.matchMedia("(min-width: 1001px)");
+    function onViewportChange(event: MediaQueryListEvent) {
+      if (event.matches) setOpen(false);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    desktop.addEventListener("change", onViewportChange);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      desktop.removeEventListener("change", onViewportChange);
+    };
+  }, [open]);
+  function toggleTheme() {
+    const next = !document.documentElement.classList.contains("light");
+    document.documentElement.classList.toggle("light", next);
+    setLight(next);
+    try { localStorage.setItem("theme", next ? "light" : "dark"); } catch { /* The current page still retains the selected theme. */ }
   }
-
-  return (
-    <header className="site-header">
-      <div className="shell header-inner">
-        <Link className="brand" href="/" aria-label="Professional Journey home">
-          <span>Professional Journey<span className="brand-dot">.</span></span>
-        </Link>
-        <nav className={`nav-links ${open ? "nav-open" : ""}`} aria-label="Main navigation">
-          {links.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-          <Link className="mobile-contact" href="/#contact" onClick={() => setOpen(false)}>Get in touch <ArrowUpRight size={15} /></Link>
-        </nav>
-        <div className="header-actions">
-          <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <Link href="/#contact" className="header-cta">Let&apos;s talk <ArrowUpRight size={15} /></Link>
-          <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
-            {open ? <X size={21} /> : <Menu size={21} />}
-          </button>
-        </div>
-      </div>
-    </header>
-  );
+  return <header className="site-header" ref={headerRef}>
+    <div className="shell header-inner">
+      <Link className="brand" href="/" onClick={() => setOpen(false)}>Professional Journey<span className="brand-mark">.</span></Link>
+      <nav id="main-nav" className={`nav-links${open ? " nav-open" : ""}`} aria-label="Main navigation">
+        {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}>{label}</Link>)}
+        <Link className="nav-contact" href="/contact" onClick={() => setOpen(false)} aria-current={pathname === "/contact" ? "page" : undefined}>Let&apos;s talk <ArrowUpRight size={15} /></Link>
+      </nav>
+      <div className="header-controls"><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={light ? "Switch to dark mode" : "Switch to light mode"}>{light ? <Moon size={18} /> : <Sun size={18} />}</button><button ref={menuButtonRef} className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close navigation" : "Open navigation"}>{open ? <X size={20} /> : <Menu size={20} />}</button></div>
+    </div>
+  </header>;
 }

@@ -1,6 +1,6 @@
 # Amos Sunday — portfolio
 
-A Next.js App Router portfolio with direct email and phone contact links, local MDX case studies, project and expertise filters, theme persistence, SEO metadata, and a tracked résumé download endpoint.
+A Next.js App Router portfolio with dedicated about, work, projects, experience, capabilities, and contact pages, local MDX case studies, searchable project filters, SEO metadata, and a tracked résumé download endpoint.
 
 ## Getting started
 
@@ -12,9 +12,9 @@ Run `npm run typecheck` and `npm run build` to validate the application.
 
 ## Configure before launch
 
-- Review the email address and phone numbers in `src/components/contact.tsx` before launch.
-- Add the actual résumé as `public/resume.pdf` before building. The download button appears when the file is present; `/resume` serves it as an attachment and logs a timestamped download event on the server. These logs are not an analytics dashboard.
-- Review project descriptions, experience, skills, availability, and all claims against the actual portfolio. Replace or expand the local MDX files in `src/content` and project metadata in `src/lib/projects.ts`. No unprovided career dates, certification ownership, project metrics, repositories, or links have been invented.
+- Review the email address, phone numbers, and LinkedIn link in `src/app/contact/page.tsx`, and the recipient in `src/components/inquiry-form.tsx`, before launch. The inquiry form opens a prefilled draft in the visitor's email application; it does not send mail itself.
+- Add the actual résumé as `public/resume.pdf` before building. `/resume` serves it as an attachment and logs a timestamped download event on the server. These logs are not an analytics dashboard.
+- Review project descriptions, experience, skills, availability, and all claims against the actual portfolio. Replace or expand the local MDX files in `src/content` and project metadata in `src/lib/projects.ts`.
 - The architecture diagram is explicitly conceptual, not a claim about a project's specific implementation. Add verified project-specific diagrams and screenshots when available.
 
 Deploy to Render by creating a Blueprint from this repository; `render.yaml` configures a Node web service. Render's assigned URL is used automatically, and `NEXT_PUBLIC_SITE_URL` can override it for a custom domain. Rebuild after adding the résumé or changing public environment variables. The email and phone links open the visitor's email client or phone app.
