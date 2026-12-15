@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MessageCircle } from "lucide-react";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -24,6 +25,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body suppressHydrationWarning>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <a className="whatsapp-float" href="https://wa.me/2348163951582" target="_blank" rel="noopener noreferrer" aria-label="Chat with Amos on WhatsApp" title="Chat on WhatsApp">
+          <MessageCircle size={26} aria-hidden="true" />
+        </a>
       </body>
     </html>
   );
