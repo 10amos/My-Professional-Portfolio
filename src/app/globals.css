@@ -175,6 +175,9 @@ a.editorial-card:hover { border-color: var(--accent); }
 .form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .form-submit { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .form-submit p { font-size: 12px; }
+.form-submit .form-error { color: var(--orange); }
+.form-submit .form-status { color: var(--accent); }
+.form-submit button:disabled { cursor: wait; opacity: .7; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 1000px) {
   .menu-toggle { display: inline-flex; }
